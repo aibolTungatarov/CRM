@@ -145,7 +145,7 @@ struct ContactDetailView: View {
 
     private var stats: some View {
         HStack(spacing: 12) {
-            KPITile(title: "В работе", value: Formatters.money(contact.openDeals.reduce(0) { $0 + $1.amount }, compact: true), caption: "\(contact.openDeals.count) сделок", icon: "briefcase.fill", color: Theme.accent)
+            KPITile(title: "В работе", value: Formatters.money(contact.openDeals.reduce(0) { $0 + $1.amount }, compact: true), caption: "\(contact.openDeals.count) \(Formatters.plural(contact.openDeals.count, "сделка", "сделки", "сделок"))", icon: "briefcase.fill", color: Theme.accent)
             KPITile(title: "Принёс выручки", value: Formatters.money(contact.lifetimeValue, compact: true), caption: contact.lastInteraction.map { "контакт \(Formatters.relativeDay($0))" } ?? "нет контактов", icon: "banknote.fill", color: .green)
         }
     }

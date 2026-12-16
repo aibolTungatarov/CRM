@@ -173,10 +173,20 @@ struct DemoProvider: AIProvider {
             if let fa = a.first, let fb = b.first, fa.isUppercase, fb.isUppercase,
                a.count > 2, b.count > 2, !stop.contains(a), !stop.contains(b),
                a.allSatisfy({ $0.isLetter }), b.allSatisfy({ $0.isLetter }) {
-                return "\(a) \(b)"
+                return "\(nominative(a)) \(nominative(b))"
             }
         }
         return nil
+    }
+
+    /// Грубо приводит имя из творительного/родительного падежа к именительному: «Ерболом Сапаровым» → «Ербол Сапаров».
+    private static func nominative(_ word: String) -> String {
+        let rules: [(String, String)] = [("овым", "ов"), ("евым", "ев"), ("иным", "ин"), ("овой", "ова"), ("евой", "ева"), ("иной", "ина")]
+        for (suffix, replacement) in rules where word.hasSuffix(suffix) && word.count > suffix.count + 2 {
+            return String(word.dropLast(suffix.count)) + replacement
+        }
+        if word.hasSuffix("ом") && word.count > 4 { return String(word.dropLast(2)) }
+        return word
     }
 
     static func amount(in lower: String) -> Double {

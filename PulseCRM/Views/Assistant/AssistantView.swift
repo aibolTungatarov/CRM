@@ -50,7 +50,7 @@ struct AssistantView: View {
             .navigationTitle("Спроси CRM")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) { AIBadge(text: ai.statusLabel) }
+                ToolbarItem(placement: .topBarLeading) { AIBadge(text: ai.isLive ? "Claude" : "Демо").fixedSize() }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { withAnimation { agent.reset() } } label: { Image(systemName: "square.and.pencil") }
                         .disabled(agent.items.isEmpty || agent.isWorking)
