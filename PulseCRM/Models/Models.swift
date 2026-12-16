@@ -303,3 +303,10 @@ final class TaskItem {
         doneAt = isDone ? .now : nil
     }
 }
+
+// MARK: - Hashable
+
+// @Model уже даёт Hashable через PersistentModel, но компилятор не всегда успевает
+// раскрыть макрос до проверки navigationDestination(for:), поэтому объявляем явно.
+extension Contact: Hashable {}
+extension Deal: Hashable {}
